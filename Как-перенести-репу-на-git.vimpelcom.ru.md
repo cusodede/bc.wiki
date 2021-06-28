@@ -18,6 +18,10 @@
 Если вывод сильно другой — делаем выводы, возможно нет прав/ошиблись в пути/косячная репа
 
 4. Коннектимся по VPN.
-5. `git fetch && git checkout beeline/master && git merge master && git push`
+5. `git fetch && git checkout -b bee-master beeline/master && git merge master && git push beeline master`
+
+(стягиваем ремоут, переключаемся на содержимое удалённого master в локальной ветке bee-master, вливаем туда локальный master, отправляем на сервер).
 
 Если не хватит прав на пуш в мастер — создаём непривилегированную ветку, пушим туда.
+
+Если при слиянии появится ошибка `fatal: refusing to merge unrelated histories`: вероятно, удалённую репу уже инициализировали коммитом. Соответственно, с точки зрения git это две разных репы; нам же достаточно разубедить его ключом `--allow-unrelated-histories`.
