@@ -1,7 +1,7 @@
 0. В PHP должен быть включён модуль `php_pgsq`.
 1. Ставим, дефолтная админская учётка - `postgres/postgres`.
 2. PHPStorm => Database => + => Data Source => PostgreSQL. Там всё, как всегда.
-3. Создаём БД (допустим, **bc**), чтобы появилось в списке, надо включить вид из меню. Схема объектов не такая, как у MySQL (индексы живут, как отдельные сущности), но разобраться можно.
+3. Создаём **_неймспейс_** (это как БД, только неймспейс), допустим, **bc**. Чтобы таблицы появились в списке, надо включить из меню отображение схемы public. Схема объектов не такая, как у MySQL, но разобраться можно.
 4. db.conf:
 ```php
 return [
@@ -25,3 +25,12 @@ HINT:  Перепишите выражение или преобразуйте �
 ```
 т.е. для движка 0 !== false. Фикс: `$this->boolean()->defaultValue(false)`.
 
+```
+*** applying m180930_093408_sys_users
+    > create table sys_users ... done (time: 0.013s)
+    > create index username on sys_users (username) ... done (time: 0.004s)
+    > create unique index login on sys_users (login) ... done (time: 0.004s)
+    > create unique index email on sys_users (email) ... done (time: 0.004s)
+    > create index daddy on sys_users (daddy) ...Exception: SQLSTATE[42P07]: Duplicate table: 7 ОШИБКА:  отношение "daddy" уже существует
+```
+В PostgreSQL индексы должны иметь уникальное имя в пределах **всего неймспейса**. Фикс: добавить к именам индексов префикс из имени таблицы. Скорее всего, это дерьмо собачье, и DBA знают, как это правильно разруливать, но мы не DBA.
