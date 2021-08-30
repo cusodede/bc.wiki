@@ -64,3 +64,14 @@ if (is_resource($value) && 'stream' === get_resource_type($value)) {
 * зато есть полноценный bool, который не tinyInt. Нраица.
 * null - это всегда null. Нельзя, например, пихнуть null в качестве default value в таблицу, и ждать, что движок поставит дефолтное значение. Надо писать волшебное слово **DEFAULT**.
 * Автоинкремента полей тоже нет. Но так, как без автоинкремента вместо таблиц получаются конкременты (ставь лойс, если понял шутку без гугла), то в pgsql стыдливо запилили костыль **[SERIAL](https://postgrespro.ru/docs/postgresql/9.6/datatype-numeric#datatype-serial)**. `primaryKey()` в миграциях сгенерирует такой автоинкремент хорошо, но пихать туда null и ожидать появления следующего значения нельзя - см. предыдущий пункт, надо пихать или **DEFAULT**, или ничего.
+
+#Mysql ON UPDATE
+В postgres нет конструкции, подобной MySQL "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP".
+Для реализации подобного функционала необходимо создать триггерную функцию, которая будет обновлять необходимое поле нужными данными, и создать триггер, который при обновлении строки конкретной таблицы, будет дергать триггерную функцию.
+
+Функция:
+$this->execute("CREATE OR REPLACE FUNCTION update_updated_at_column() RETURNS TRIGGER AS $$ BEGIN NEW.updated_at = now(); RETURN NEW; END; $$ language 'plpgsql'");
+
+Триггер:
+$this->execute("CREATE TRIGGER update_updated_at  BEFORE UPDATE ON {$tableName} FOR EACH ROW EXECUTE PROCEDURE update_updated_at_column()");
+
