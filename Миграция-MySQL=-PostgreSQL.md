@@ -70,8 +70,11 @@ if (is_resource($value) && 'stream' === get_resource_type($value)) {
 Для реализации подобного функционала необходимо создать триггерную функцию, которая будет обновлять необходимое поле нужными данными, и создать триггер, который при обновлении строки конкретной таблицы, будет дергать триггерную функцию.
 
 Функция:
+```sql
 $this->execute("CREATE OR REPLACE FUNCTION update_updated_at_column() RETURNS TRIGGER AS $$ BEGIN NEW.updated_at = now(); RETURN NEW; END; $$ language 'plpgsql'");
+```
 
 Триггер:
+```sql
 $this->execute("CREATE TRIGGER update_updated_at  BEFORE UPDATE ON {$tableName} FOR EACH ROW EXECUTE PROCEDURE update_updated_at_column()");
-
+```
