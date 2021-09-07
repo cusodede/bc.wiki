@@ -80,7 +80,7 @@ $this->execute("CREATE OR REPLACE FUNCTION update_updated_at_column() RETURNS TR
 $this->execute("CREATE TRIGGER update_updated_at  BEFORE UPDATE ON {$tableName} FOR EACH ROW EXECUTE PROCEDURE update_updated_at_column()");
 ```
 
-# add column after ...
+# add column ... after ...
 
 По причине того, что в postgres логическая модель данных прибита к физической, добавить поле не в конец, а в нужное место нет возможности, в нитернетах предлагают сделать новую табличку, и сделать insert from select, далее удалить табличку и переименовать новую
 
