@@ -79,3 +79,11 @@ $this->execute("CREATE OR REPLACE FUNCTION update_updated_at_column() RETURNS TR
 ```sql
 $this->execute("CREATE TRIGGER update_updated_at  BEFORE UPDATE ON {$tableName} FOR EACH ROW EXECUTE PROCEDURE update_updated_at_column()");
 ```
+
+# add column after ...
+
+По причине того, что в postgres логическая модель данных прибита к физической, добавить поле не в конец, а в нужное место нет возможности, в нитернетах предлагают сделать новую табличку, и сделать insert from select, далее удалить табличку и переименовать новую
+
+инфа в основном получена тут https://stackoverflow.com/questions/1243547/how-to-add-a-new-column-in-a-table-after-the-2nd-or-3rd-column-in-the-table-usin
+
+Возможно на самом деле не совсем так, можно попробовать углубиться в "проблему".
